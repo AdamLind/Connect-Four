@@ -1,0 +1,42 @@
+﻿@page "/"
+@using System.Drawing
+@rendermode InteractiveServer
+
+<PageTitle>Home</PageTitle>
+
+<Board 
+    BoardColor="@CurrentBoardColor"
+    Player1Color="@CurrentPlayer1Color"
+    Player2Color="@CurrentPlayer2Color" 
+    />
+
+<ColorSelection 
+    OnBoardColorSelected="UpdateBoardColor" 
+    OnPlayerOneColorSelected="UpdatePlayerOneColor" 
+    OnPlayerTwoColorSelected="UpdatePlayerTwoColor" 
+/>
+
+@code {
+    private System.Drawing.Color CurrentBoardColor = System.Drawing.Color.Yellow;
+    private System.Drawing.Color CurrentPlayer1Color = System.Drawing.Color.Red;
+    private System.Drawing.Color CurrentPlayer2Color = System.Drawing.Color.Blue;
+
+    private async Task UpdateBoardColor(Color newColor)
+    {
+        CurrentBoardColor = newColor;
+        await InvokeAsync(StateHasChanged);
+    }
+
+    private async Task UpdatePlayerOneColor(Color newColor)
+    {
+        CurrentPlayer1Color = newColor;
+        await InvokeAsync(StateHasChanged);
+    }
+
+    private async Task UpdatePlayerTwoColor(Color newColor)
+    {
+        CurrentPlayer2Color = newColor;
+        await InvokeAsync(StateHasChanged);
+    }
+
+}

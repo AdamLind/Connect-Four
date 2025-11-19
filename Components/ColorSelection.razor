@@ -1,0 +1,92 @@
+@using System.Drawing
+
+<div>
+    <div>
+        <span>Board Color</span>
+        <div class="color-container">
+            @foreach (Color color in AvailableColors) 
+            {
+                bool disabled = color == Player1Color || color == Player2Color;
+                <button class="colors"
+                    disabled="@disabled"
+                    style="background-color:@ColorTranslator.ToHtml(color); opacity:@(disabled ? "0.4" : "1")"
+                    @onclick="() => SelectBoardColor(color)">
+                </button>
+            }
+        </div>
+    </div>
+
+    <div>
+        <span>Player 1 Color</span>
+        <div class="color-container">
+            @foreach (Color color in AvailableColors)
+            {
+                bool disabled = color == Player2Color || color == BoardColor; // block P1's color
+                <button class="colors"
+                    disabled="@disabled"
+                    style="background-color:@ColorTranslator.ToHtml(color); opacity:@(disabled ? "0.4" : "1")"
+                    @onclick="() => SelectPlayer1Color(color)">
+                </button>
+            }
+        </div>
+    </div>
+
+    <div>
+        <span>Player 2 Color</span>
+        <div class="color-container">
+            @foreach (Color color in AvailableColors)
+            {
+                bool disabled = color == Player1Color || color == BoardColor; // block P2's color
+                <button class="colors"
+                    disabled="@disabled"
+                    style="background-color:@ColorTranslator.ToHtml(color); opacity:@(disabled ? "0.4" : "1")"
+                    @onclick="() => SelectPlayer2Color(color)">
+                </button>
+            }
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter] public EventCallback<Color> OnBoardColorSelected { get; set; }
+    [Parameter] public EventCallback<Color> OnPlayerOneColorSelected { get; set; }
+    [Parameter] public EventCallback<Color> OnPlayerTwoColorSelected { get; set; }
+
+    // internal component state
+    private Color BoardColor = Color.Yellow;
+    private Color Player1Color = Color.Red;
+    private Color Player2Color = Color.Blue;
+
+    // New prettier palette
+    private readonly Color[] AvailableColors = new[]
+    {
+        ColorTranslator.FromHtml("#FF6B6B"),
+        ColorTranslator.FromHtml("#4ECDC4"),
+        ColorTranslator.FromHtml("#5567FF"),
+        ColorTranslator.FromHtml("#FFD93D"),
+        ColorTranslator.FromHtml("#6A4C93"),
+        ColorTranslator.FromHtml("#1A535C"),
+        ColorTranslator.FromHtml("#FF9F1C"),
+        ColorTranslator.FromHtml("#2EC4B6"),
+        ColorTranslator.FromHtml("#5F0F40"),
+        ColorTranslator.FromHtml("#9A031E")
+    };
+
+    private async Task SelectBoardColor(Color color)
+    {
+        BoardColor = color;
+        await OnBoardColorSelected.InvokeAsync(color);
+    }
+
+    private async Task SelectPlayer1Color(Color color)
+    {
+        Player1Color = color;
+        await OnPlayerOneColorSelected.InvokeAsync(color);
+    }
+
+    private async Task SelectPlayer2Color(Color color)
+    {
+        Player2Color = color;
+        await OnPlayerTwoColorSelected.InvokeAsync(color);
+    }
+}
